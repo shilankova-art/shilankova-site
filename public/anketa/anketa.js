@@ -68,7 +68,6 @@ function el(tag, attrs = {}, text) {
 
 cfg.questions.forEach((q, i) => {
   const row = el("div", { class: "q" });
-  const num = el("div", { class: "q-num" }, String(i + 1).padStart(2, "0"));
   const body = el("div", { class: "q-body" });
   const fid = "f_" + q.id;
   if (q.choices) {
@@ -88,7 +87,7 @@ cfg.questions.forEach((q, i) => {
       const wrap = el("label", { class: "file", for: fid });
       const input = el("input", { id: fid, name: q.id, type: "file", accept: "image/*", required: q.required });
       const txt = el("span", { class: "file-name" }, "Выбрать изображение");
-      wrap.append(input, txt, el("span", { class: "arrow" }, "⟶"));
+      wrap.append(input, txt);
       input.addEventListener("change", () => {
         const f = input.files[0];
         txt.textContent = f ? f.name : "Выбрать изображение";
@@ -101,7 +100,7 @@ cfg.questions.forEach((q, i) => {
       body.append(el("input", { id: fid, name: q.id, type: q.type || "text", required: q.required, maxlength: 500, autocomplete: { email: "email", name: "name", phone: "tel" }[q.id] }));
     }
   }
-  row.append(num, body);
+  row.append(body);
   list.append(row);
 });
 

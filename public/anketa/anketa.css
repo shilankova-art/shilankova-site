@@ -58,7 +58,7 @@ input:user-invalid, textarea:user-invalid { border-bottom-color: var(--err); }
 .choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .file {
-  position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 32px;
+  position: relative; display: inline-flex; align-items: center;
   min-width: 300px; max-width: 100%; border: 1px dashed #A9A399; padding: 16px 20px; cursor: pointer;
   font-size: 14px; transition: border-color .25s ease, background .25s ease;
 }
@@ -70,9 +70,9 @@ input:user-invalid, textarea:user-invalid { border-bottom-color: var(--err); }
 
 .actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding-top: 40px; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 40px; min-width: 280px;
+  display: inline-flex; align-items: center; justify-content: center;
   border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
-  padding: 18px 24px; font: inherit; font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+  padding: 18px 32px; font: inherit; font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
   cursor: pointer; transition: background .35s ease, color .35s ease;
 }
 .btn:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
@@ -90,5 +90,5 @@ input:user-invalid, textarea:user-invalid { border-bottom-color: var(--err); }
   .layout { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; padding-bottom: 80px; }
   .side { position: static; }
   .q { padding: 24px 0 26px; }
-  .btn, .file { min-width: 0; width: 100%; }
+  .btn, .file { width: 100%; }
 }

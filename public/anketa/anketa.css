@@ -21,8 +21,7 @@ a { color: inherit; text-decoration: none; }
 
 header { position: sticky; top: 0; z-index: 5; background: rgba(242,240,235,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-.logo { display: inline-flex; align-items: baseline; gap: .6em; white-space: nowrap; font-family: 'Medeo Sans', Helvetica, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.01em; text-transform: lowercase; }
-.logo .role { font-size: .753em; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.logo { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: 'Medeo Sans', Helvetica, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.01em; text-transform: lowercase; }
 .back { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .back:hover { color: var(--ink); }
 
@@ -92,12 +91,4 @@ input:user-invalid, textarea:user-invalid { border-bottom-color: var(--err); }
   .side { position: static; }
   .q { padding: 24px 0 26px; }
   .btn, .file { width: 100%; }
-}
-@media (max-width: 480px) {
-  .logo { font-size: 19px; gap: .5em; }
-  .logo .role { letter-spacing: .04em; }
-}
-@media (max-width: 360px) {
-  .logo { font-size: 16px; gap: .45em; }
-  .logo .role { letter-spacing: 0; }
 }

@@ -94,6 +94,6 @@ input:user-invalid, textarea:user-invalid { border-bottom-color: var(--err); }
   .btn, .file { width: 100%; }
 }
 @media (max-width: 360px) {
-  .logo { gap: 8px; font-size: 19px; }
-  .logo .role { font-size: 10px; letter-spacing: .05em; }
+  .logo { gap: 8px; font-size: 18px; }
+  .logo .role { font-size: 11px; letter-spacing: .03em; }
 }

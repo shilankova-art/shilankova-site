@@ -127,7 +127,7 @@ form.addEventListener("submit", async (e) => {
     document.getElementById("done").hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (err) {
-    status.textContent = err.message + ". Попробуйте ещё раз или напишите на shilankova@yandex.ru.";
+    status.textContent = err.message + ". Попробуйте ещё раз или напишите на shilankova@gmail.com.";
     submit.disabled = false;
     submit.querySelector("span").textContent = "Отправить анкету";
   }

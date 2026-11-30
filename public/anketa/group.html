@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анкета · Групп-анализ · Светлана Шиланкова</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="/anketa/anketa.css">
+</head>
+<body data-form="group">
+  <header>
+    <div class="wrap">
+      <a class="logo" href="/">шиланкова</a>
+      <a class="back" href="/#group">⟵ На сайт</a>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <div class="side">
+      <div class="eyebrow">Анкета</div>
+      <h1 id="title"></h1>
+    </div>
+    <div>
+      <p class="lead" id="lead"></p>
+      <form id="anketa" novalidate>
+        <div id="questions"></div>
+        <div class="hp" aria-hidden="true"><label>Не заполняйте <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="actions">
+          <button class="btn" id="submit" type="submit"><span>Отправить анкету</span><span class="arrow">⟶</span></button>
+          <span class="note">Поля со звёздочкой обязательны. После анкеты я свяжусь с вами и предложу время для предварительного интервью.</span>
+        </div>
+        <div id="status" role="alert"></div>
+      </form>
+      <div id="done" hidden>
+        <p>Спасибо! Анкета отправлена. Я прочитаю её и напишу вам, чтобы договориться о предварительном интервью.</p>
+        <a class="btn" href="/"><span>Вернуться на сайт</span><span class="arrow">⟶</span></a>
+      </div>
+    </div>
+  </main>
+  <script src="/anketa/anketa.js"></script>
+</body>
+</html>

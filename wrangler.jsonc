@@ -1,8 +1,25 @@
 {
   "name": "shilankova-site",
   "compatibility_date": "2026-10-01",
+  // Worker handles /api/* (questionnaire emails); everything else is static files from ./public
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Questionnaire answers are emailed from a shilankova.com address (Email Sending enabled on that zone)
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["shilankova@gmail.com"],
+      "allowed_sender_addresses": ["anketa@shilankova.com"]
+    }
+  ],
+  "vars": {
+    "FROM_ADDRESS": "anketa@shilankova.com",
+    "TO_ADDRESS": "shilankova@gmail.com"
+  },
+  "workers_dev": true
 }

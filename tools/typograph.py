@@ -26,7 +26,7 @@ DASH_RE = re.compile(r"(?<=[А-Яа-яЁё0-9»]) (—|–)(?= )")
 BULLET_RE = re.compile(r"(?<=[А-Яа-яЁёA-Za-z0-9]) ·")
 NUM_UNIT_RE = re.compile(r"(?<=\d) (?=[А-Яа-яЁё])")
 # short hyphenated words that should never split across lines
-HYPHENATED = ["Арт-академии", "по-новому", "групп-анализа", "групп-анализ", "Онлайн-курс", "Арт-терапия"]
+HYPHENATED = ["IP-адрес", "Арт-академии", "по-новому", "групп-анализа", "групп-анализ", "Онлайн-курс", "Арт-терапия"]
 
 
 def typo(text: str) -> str:

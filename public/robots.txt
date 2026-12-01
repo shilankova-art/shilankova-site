@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /anketa/
+
+Sitemap: https://shilankova.online/sitemap.xml

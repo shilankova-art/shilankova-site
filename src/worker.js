@@ -130,9 +130,48 @@ ${answers
   return json({ ok: true });
 }
 
+
+async function handleContact(request, env) {
+  let data;
+  try {
+    data = await request.formData();
+  } catch {
+    return json({ ok: false, error: "Некорректные данные формы" }, 400);
+  }
+  if (data.get("website")) return json({ ok: true }); // honeypot
+
+  const name = String(data.get("name") || "").trim().slice(0, 100);
+  const contact = String(data.get("contact") || "").trim().slice(0, 200);
+  const message = String(data.get("message") || "").trim().slice(0, 3000);
+  if (!contact) return json({ ok: false, error: "Укажите, как с вами связаться" }, 400);
+  if (!message) return json({ ok: false, error: "Напишите сообщение" }, 400);
+
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const subject = "Сообщение с сайта" + (name ? ": " + name : "");
+  const text = `${subject}\n\nКонтакт: ${contact}\n\n${message}\n`;
+
+  try {
+    await env.EMAIL.send({
+      from: { email: env.FROM_ADDRESS, name: "Сайт shilankova" },
+      to: env.TO_ADDRESS,
+      ...(isEmail ? { replyTo: contact } : {}),
+      subject,
+      text,
+    });
+  } catch (err) {
+    console.error("contact send failed", err && err.code, err && err.message);
+    return json({ ok: false, error: "Не удалось отправить письмо" }, 502);
+  }
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/contact") {
+      if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+      return handleContact(request, env);
+    }
     if (url.pathname === "/api/anketa") {
       if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
       return handleAnketa(request, env);
